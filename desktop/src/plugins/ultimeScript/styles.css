@@ -1,11 +1,27 @@
+/*
+ * Ultime Script — panel chrome. Two looks share the same markup: the TUI (pixel scene behind a warm panel)
+ * and Glass Fluid (no scene, frosted panel). Accent colours come from CSS variables so each look only
+ * redefines a handful of them.
+ */
+
 .enfer {
+    --acc: #ff6a34;
+    --acc-soft: 255 106 52;
+    --fg: #ffe6c4;
+    --fg-dim: #c49a82;
+    --fg-faint: #9a7360;
+    --field: #1c0806;
+    --line: 255 120 50;
+    --danger: 224 56 28;
+    --radius: 12px;
+
     position: relative;
     height: min(78vh, 760px);
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden;
     background: #120404;
     font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
-    color: #ffe2b0;
+    color: var(--fg);
 }
 
 .enfer-canvas {
@@ -22,84 +38,175 @@
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding: 0 20px 20px;
+    padding: 0 20px 22px;
     pointer-events: none;
 }
 
 .enfer-panel {
     pointer-events: auto;
+    box-sizing: border-box;
     width: min(620px, 100%);
-    padding: 16px 18px;
-    background: rgb(26 9 7 / 88%);
-    border: 1px solid rgb(255 120 50 / 45%);
-    box-shadow: 0 0 40px rgb(255 92 38 / 25%), 0 0 0 1px rgb(0 0 0 / 60%) inset;
+    max-height: calc(100% - 44px);
+    overflow-y: auto;
+    padding: 18px 20px 16px;
+    border-radius: var(--radius);
+    background: rgb(24 8 6 / 90%);
+    border: 1px solid rgb(var(--line) / 42%);
+    box-shadow:
+        0 18px 50px rgb(0 0 0 / 55%),
+        0 0 42px rgb(var(--acc-soft) / 22%),
+        0 0 0 1px rgb(0 0 0 / 55%) inset;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    animation: enfer-rise 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line) / 40%) transparent;
+}
+
+.enfer-panel::-webkit-scrollbar { width: 8px; }
+.enfer-panel::-webkit-scrollbar-thumb {
+    background: rgb(var(--line) / 35%);
+    border-radius: 99px;
+}
+
+@keyframes enfer-rise {
+    from { opacity: 0; transform: translateY(14px); }
 }
 
 .enfer-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     white-space: pre;
     font-weight: 700;
-    letter-spacing: 1px;
-    color: #ffe2b0;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--fg);
+}
+
+.enfer-title::before {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--acc);
+    box-shadow: 0 0 10px var(--acc);
 }
 
 .enfer-sub {
-    margin: 4px 0 12px;
+    margin: 6px 0 14px;
     font-size: 12px;
-    color: #b08670;
+    line-height: 1.5;
+    color: var(--fg-faint);
 }
 
 .enfer-list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
 }
 
 .enfer-group {
     display: flex;
-    gap: 6px;
+    gap: 7px;
 }
 
 .enfer-row {
     flex: 1;
-    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
     text-align: left;
     font: inherit;
     font-size: 13px;
-    color: #f2c4a4;
-    background: rgb(255 92 38 / 8%);
-    border: 1px solid rgb(255 120 50 / 18%);
+    color: var(--fg-dim);
+    background: rgb(var(--acc-soft) / 9%);
+    border: 1px solid rgb(var(--line) / 20%);
+    border-radius: 9px;
     cursor: pointer;
+    transition: color 0.15s, background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.enfer-row::before {
+    content: "›";
+    flex: none;
+    color: var(--acc);
+    font-weight: 700;
+    opacity: 0.55;
+    transition: transform 0.2s, opacity 0.15s;
 }
 
 .enfer-row:hover:not(:disabled) {
-    color: #fff3e0;
-    background: rgb(255 92 38 / 30%);
-    border-color: rgb(255 140 60 / 70%);
+    color: var(--fg);
+    background: rgb(var(--acc-soft) / 26%);
+    border-color: rgb(var(--line) / 65%);
 }
 
+.enfer-row:hover:not(:disabled)::before {
+    transform: translateX(2px);
+    opacity: 1;
+}
+
+.enfer-row:active:not(:disabled) { transform: translateY(1px); }
+
 .enfer-row:disabled {
-    opacity: 0.45;
+    opacity: 0.4;
     cursor: default;
 }
 
 .enfer-row.danger:not(:disabled) {
+    justify-content: center;
     color: #fff;
-    background: rgb(220 50 20 / 55%);
+    background: rgb(var(--danger) / 60%);
+    border-color: rgb(var(--danger) / 90%);
+}
+
+.enfer-row.danger:not(:disabled)::before { content: none; }
+
+.enfer-row.danger:hover:not(:disabled) {
+    background: rgb(var(--danger) / 85%);
 }
 
 .enfer select,
 .enfer input:not([type="range"]) {
+    box-sizing: border-box;
     min-width: 0;
-    padding: 6px 8px;
+    height: 36px;
+    padding: 0 10px;
     font: inherit;
     font-size: 13px;
-    color: #ffe2b0;
-    background: #1c0805;
-    border: 1px solid rgb(255 120 50 / 30%);
+    color: var(--fg);
+    background: var(--field);
+    border: 1px solid rgb(var(--line) / 32%);
+    border-radius: 9px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.enfer select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 26px;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 15px) center, calc(100% - 10px) center;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+
+.enfer select:focus-visible,
+.enfer input:not([type="range"]):focus-visible,
+.enfer-row:focus-visible,
+.enfer-stop:focus-visible {
+    outline: none;
+    border-color: var(--acc);
+    box-shadow: 0 0 0 2px rgb(var(--acc-soft) / 35%);
 }
 
 .enfer-group input[type="number"] {
-    width: 60px;
+    width: 64px;
+    flex: none;
 }
 
 .enfer-group select,
@@ -108,68 +215,90 @@
 }
 
 .enfer-prog {
-    margin-top: 12px;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgb(0 0 0 / 28%);
+    border: 1px solid rgb(var(--line) / 16%);
 }
 
 .enfer-bar {
-    height: 6px;
-    background: rgb(255 255 255 / 8%);
+    height: 7px;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 9%);
     overflow: hidden;
 }
 
 .enfer-bar i {
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, #ff5c26, #ffc46e);
-    transition: width 0.2s;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--acc), #ffc46e);
+    box-shadow: 0 0 12px rgb(var(--acc-soft) / 60%);
+    transition: width 0.2s ease;
 }
 
 .enfer-bar i.indet {
-    animation: enfer-pulse 1s ease-in-out infinite alternate;
+    width: 40% !important;
+    animation: enfer-slide 1.1s ease-in-out infinite;
 }
 
-@keyframes enfer-pulse {
-    from { opacity: 0.35; }
-    to { opacity: 1; }
+@keyframes enfer-slide {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(320%); }
 }
 
-.enfer-line,
-.enfer-note {
-    margin-top: 6px;
+.enfer-line {
+    margin-top: 8px;
     font-size: 12px;
-    color: #f2c4a4;
+    color: var(--fg-dim);
+    word-break: break-word;
+}
+
+.enfer-note {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    color: var(--fg);
+    background: rgb(var(--acc-soft) / 12%);
+    border-left: 2px solid var(--acc);
 }
 
 .enfer-stop {
-    margin-top: 6px;
-    padding: 4px 10px;
+    margin-top: 10px;
+    padding: 5px 14px;
     font: inherit;
     font-size: 12px;
     color: #fff;
-    background: rgb(220 50 20 / 60%);
+    background: rgb(var(--danger) / 65%);
     border: none;
+    border-radius: 8px;
     cursor: pointer;
+    transition: background 0.15s;
 }
+
+.enfer-stop:hover { background: rgb(var(--danger) / 90%); }
 
 .enfer-opts {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 14px;
-    padding-top: 10px;
-    border-top: 1px solid rgb(255 120 50 / 18%);
+    gap: 14px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgb(var(--line) / 18%);
     font-size: 12px;
-    color: #b08670;
+    color: var(--fg-faint);
 }
 
 .enfer-opts label {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
 }
 
 .enfer-opts input[type="range"] {
-    accent-color: #ff5c26;
+    accent-color: var(--acc);
 }
 
 .enfer-confirm {
@@ -178,104 +307,146 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgb(0 0 0 / 55%);
+    padding: 20px;
+    background: rgb(0 0 0 / 62%);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    animation: enfer-fade 0.2s ease both;
+}
+
+@keyframes enfer-fade {
+    from { opacity: 0; }
+}
+
+.enfer-confirm .enfer-panel {
+    max-height: none;
+    width: min(440px, 100%);
+}
+
+.enfer-confirm .enfer-sub b {
+    color: var(--acc);
+    letter-spacing: 1px;
 }
 
 .enfer-confirm input {
     width: 100%;
     box-sizing: border-box;
+    margin-top: 12px;
+    text-align: center;
+    letter-spacing: 2px;
 }
 
 .enfer-actions {
     display: flex;
-    gap: 6px;
-    margin-top: 10px;
+    gap: 8px;
+    margin-top: 12px;
 }
+
+.enfer-actions .enfer-row { justify-content: center; }
+.enfer-actions .enfer-row::before { content: none; }
 
 /* ---------- Glass Fluid look (no pixel scene) ---------- */
 .enfer.glass {
+    --fg: #fff;
+    --fg-dim: rgb(255 255 255 / 85%);
+    --fg-faint: rgb(255 255 255 / 48%);
+    --acc: #e9e9ee;
+    --acc-soft: 255 255 255;
+    --field: rgb(255 255 255 / 4%);
+    --line: 255 255 255;
+    --danger: 217 217 221;
+
     background:
-        radial-gradient(55% 45% at 10% 0%, rgb(75 82 114 / 45%), transparent 70%),
-        radial-gradient(45% 40% at 100% 100%, rgb(63 69 96 / 30%), transparent 70%),
-        #000;
+        radial-gradient(55% 45% at 10% 0%, rgb(78 86 120 / 45%), transparent 70%),
+        radial-gradient(45% 40% at 100% 100%, rgb(60 66 94 / 32%), transparent 70%),
+        #070708;
     font-family: var(--font-primary);
-    color: #fff;
 }
 
-.enfer.glass .enfer-ui {
-    align-items: center;
-}
+.enfer.glass .enfer-ui { align-items: center; }
 
 .enfer.glass .enfer-panel {
-    border-radius: 18px;
-    background: rgb(70 70 70 / 20%);
-    border: 1px solid rgb(255 255 255 / 8%);
-    box-shadow: 0 24px 60px rgb(0 0 0 / 50%);
-    backdrop-filter: blur(24px);
+    border-radius: 20px;
+    background: rgb(78 78 84 / 20%);
+    border: 1px solid rgb(255 255 255 / 10%);
+    box-shadow: 0 30px 70px rgb(0 0 0 / 55%), 0 0 0 1px rgb(255 255 255 / 4%) inset;
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    backdrop-filter: blur(28px) saturate(140%);
 }
 
 .enfer.glass .enfer-title {
     font-size: 20px;
     letter-spacing: 0;
-    color: #fff;
 }
 
-.enfer.glass .enfer-sub,
-.enfer.glass .enfer-opts {
-    color: rgb(255 255 255 / 45%);
-}
+.enfer.glass .enfer-title::before { box-shadow: none; }
 
 .enfer.glass .enfer-row,
 .enfer.glass select,
 .enfer.glass input:not([type="range"]) {
-    border-radius: 10px;
-    color: rgb(255 255 255 / 85%);
-    background: rgb(255 255 255 / 4%);
-    border: 1px solid rgb(255 255 255 / 8%);
     font-family: var(--font-primary);
 }
 
+.enfer.glass .enfer-row {
+    background: rgb(255 255 255 / 5%);
+    border-color: rgb(255 255 255 / 9%);
+}
+
+.enfer.glass .enfer-row::before { color: rgb(255 255 255 / 55%); }
+
 .enfer.glass .enfer-row:hover:not(:disabled) {
-    color: #fff;
-    background: rgb(255 255 255 / 9%);
-    border-color: rgb(255 255 255 / 20%);
+    background: rgb(255 255 255 / 11%);
+    border-color: rgb(255 255 255 / 22%);
 }
 
 .enfer.glass .enfer-row.danger:not(:disabled) {
-    color: #000;
-    background: #d9d9dd;
+    color: #111;
+    background: #e3e3e8;
+    border-color: transparent;
 }
+
+.enfer.glass .enfer-row.danger:hover:not(:disabled) { background: #fff; }
 
 .enfer.glass .enfer-bar i {
-    background: #d9d9dd;
+    background: #e3e3e8;
+    box-shadow: none;
 }
 
-.enfer.glass .enfer-opts input[type="range"] {
-    accent-color: #d9d9dd;
+.enfer.glass .enfer-note {
+    background: rgb(255 255 255 / 8%);
+    border-left-color: #e3e3e8;
 }
 
-/* paradise palette for the pixel panel */
+.enfer.glass .enfer-stop {
+    color: #111;
+    background: rgb(255 255 255 / 85%);
+}
+
+.enfer.glass .enfer-confirm .enfer-sub b { color: #fff; }
+
+/* ---------- paradise palette for the pixel panel ---------- */
+.enfer.paradis:not(.glass) {
+    --fg: #2a3a5a;
+    --fg-dim: #3a4a68;
+    --fg-faint: #5a6a8a;
+    --acc: #f0a93a;
+    --acc-soft: 240 169 58;
+    --field: rgb(255 255 255 / 70%);
+    --line: 255 200 110;
+    --danger: 224 96 60;
+}
+
 .enfer.paradis:not(.glass) .enfer-panel {
-    background: rgb(230 240 255 / 82%);
-    border-color: rgb(255 210 120 / 70%);
-    box-shadow: 0 0 40px rgb(255 220 150 / 45%);
+    background: rgb(234 242 255 / 88%);
+    box-shadow: 0 18px 50px rgb(80 110 170 / 30%), 0 0 42px rgb(255 220 150 / 45%);
 }
 
-.enfer.paradis:not(.glass) .enfer-title { color: #3a4a6a; }
-.enfer.paradis:not(.glass) .enfer-sub,
-.enfer.paradis:not(.glass) .enfer-opts,
-.enfer.paradis:not(.glass) .enfer-line,
-.enfer.paradis:not(.glass) .enfer-note { color: #5a6a8a; }
-
-.enfer.paradis:not(.glass) .enfer-row,
-.enfer.paradis:not(.glass) select,
-.enfer.paradis:not(.glass) input:not([type="range"]) {
-    color: #2a3a5a;
-    background: rgb(255 255 255 / 60%);
-    border-color: rgb(255 210 120 / 50%);
+.enfer.paradis:not(.glass) .enfer-row {
+    background: rgb(255 255 255 / 55%);
+    border-color: rgb(255 200 110 / 55%);
 }
 
 .enfer.paradis:not(.glass) .enfer-row:hover:not(:disabled) {
-    background: rgb(255 230 170 / 80%);
+    background: rgb(255 232 180 / 85%);
     color: #1a2a4a;
 }
