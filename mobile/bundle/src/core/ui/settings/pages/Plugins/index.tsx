@@ -55,9 +55,9 @@ function AliucordNotice() {
     useProxy(notices);
     if (notices.aliucordDismissed) return null;
     return <Card style={{ gap: 8 }}>
-        <Text variant="text-md/semibold" color="text-strong">{t("Looking for Endcord plugins?")}</Text>
+        <Text variant="text-md/semibold" color="text-strong">{t("Looking for classic plugins?")}</Text>
         <Text variant="text-sm/medium" color="text-muted">
-            {t("Aliucord plugins only work on the older Discord that Aliucord is built on, so they can't run here. This Ultime Cord has Ultime Cord's own plugins for the latest Discord. For Aliucord plugins, use Ultime Cord Classic, which runs both.")}
+            {t("Classic plugins are built for an older Discord, so they can't run here. This Ultime Cord has its own plugins for the latest Discord. For classic plugins, use Ultime Cord Classic, which runs both.")}
         </Text>
         <View style={{ flexDirection: "row", gap: 8 }}>
             <Button size="sm" variant="secondary" text={t("Get Ultime Cord Classic")} icon={findAssetId("LinkExternalSmallIcon")} onPress={() => Linking.openURL(CLASSIC_URL)} />

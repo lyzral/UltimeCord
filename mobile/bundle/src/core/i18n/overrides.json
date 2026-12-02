@@ -557,11 +557,11 @@
         "es": "En emisión",
         "fr": "En cours"
     },
-    "Aliucord plugins only work on the older Discord that Aliucord is built on, so they can't run here. This Ultime Cord has Ultime Cord's own plugins for the latest Discord. For Aliucord plugins, use Ultime Cord Classic, which runs both.": {
-        "tr": "Aliucord eklentileri yalnızca Aliucord'un dayandığı eski Discord sürümünde çalışır, bu yüzden burada çalışamaz. Bu Ultime Cord, en yeni Discord için Ultime Cord'un kendi eklentilerini içerir. Aliucord eklentileri için ikisini de çalıştıran Ultime Cord Classic'i kullan.",
-        "ru": "Плагины Aliucord работают только на старой версии Discord, на которой основан Aliucord, поэтому здесь они не запустятся. В этом Ultime Cord есть собственные плагины Ultime Cord для последней версии Discord. Для плагинов Aliucord используйте Ultime Cord Classic — он поддерживает и те, и другие.",
-        "es": "Los plugins de Aliucord solo funcionan en el Discord antiguo en el que se basa Aliucord, así que aquí no pueden ejecutarse. Este Ultime Cord trae los plugins propios de Ultime Cord para el Discord más reciente. Para plugins de Aliucord, usa Ultime Cord Classic, que ejecuta ambos.",
-        "fr": "Les plugins Aliucord ne fonctionnent que sur l'ancien Discord sur lequel Aliucord est basé, ils ne peuvent donc pas tourner ici. Cet Ultime Cord propose les plugins d'Ultime Cord pour le Discord le plus récent. Pour les plugins Aliucord, utilisez Ultime Cord Classic, qui gère les deux."
+    "Classic plugins are built for an older Discord, so they can't run here. This Ultime Cord has its own plugins for the latest Discord. For classic plugins, use Ultime Cord Classic, which runs both.": {
+        "tr": "Klasik eklentiler eski bir Discord sürümü için yapılmıştır, bu yüzden burada çalışamaz. Bu Ultime Cord, en yeni Discord için kendi eklentilerini içerir. Klasik eklentiler için ikisini de çalıştıran Ultime Cord Classic'i kullan.",
+        "ru": "Классические плагины сделаны для старой версии Discord, поэтому здесь они не запустятся. В этом Ultime Cord есть собственные плагины для последней версии Discord. Для классических плагинов используйте Ultime Cord Classic — он поддерживает и те, и другие.",
+        "es": "Los plugins clásicos están hechos para un Discord antiguo, así que aquí no pueden ejecutarse. Este Ultime Cord trae sus propios plugins para el Discord más reciente. Para los plugins clásicos, usa Ultime Cord Classic, que ejecuta ambos.",
+        "fr": "Les plugins classiques sont conçus pour un ancien Discord, ils ne peuvent donc pas tourner ici. Cet Ultime Cord propose ses propres plugins pour le Discord le plus récent. Pour les plugins classiques, utilisez Ultime Cord Classic, qui gère les deux."
     },
     "All add-ons will be turned off until you leave safe mode.": {
         "tr": "Güvenli moddan çıkana kadar tüm eklentiler kapalı olacak.",
@@ -4043,11 +4043,11 @@
         "es": "Consulta qué significa una palabra en inglés con /define",
         "fr": "Cherchez le sens d'un mot anglais avec /define"
     },
-    "Looking for Aliucord plugins?": {
-        "tr": "Aliucord eklentileri mi arıyorsun?",
-        "ru": "Ищете плагины Aliucord?",
-        "es": "¿Buscas plugins de Aliucord?",
-        "fr": "Vous cherchez des plugins Aliucord ?"
+    "Looking for classic plugins?": {
+        "tr": "Klasik eklentiler mi arıyorsun?",
+        "ru": "Ищете классические плагины?",
+        "es": "¿Buscas plugins clásicos?",
+        "fr": "Vous cherchez des plugins classiques ?"
     },
     "Luminary": {
         "tr": "Işıltılı",

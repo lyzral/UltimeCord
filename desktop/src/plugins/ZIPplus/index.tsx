@@ -549,7 +549,7 @@ export default definePlugin({
 
     patches: [
         {
-            find: "#{intl::ATTACHMENT_PROCESSING}",
+            find: "preparationFailed?",
             replacement: {
                 match: /(renderAdjacentContent.{0,80}?}=(\i);[\s\S]{0,600}?)(null!=\i&&\i\(\))/,
                 replace: "$1$3,$self.ZipAttachmentPreview({ attachment: $2 })"

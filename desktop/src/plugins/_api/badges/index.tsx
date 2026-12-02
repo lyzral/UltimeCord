@@ -124,8 +124,8 @@ export default definePlugin({
                 },
                 // Clicking one of Discord's badges opens its page, as it does with Discord's badge pages on
                 {
-                    match: /(\i)\.preventDefault\(\),\(0,\i\.openBadgeDirectoryModal\)\(\{initialBadgeId:\(0,\i\.\i\)\((\i)\.id\),targetUserId:(\i)\?\.userId.{0,80}?\}\);return\}/,
-                    replace: "$&if($self.openDiscordBadgePage($2,$3?.userId,$1))return;"
+                    match: /(\i)\.preventDefault\(\);(?=let (\i)=\(0,\i\.\i\)\((\i)\.id\);.{0,160}?openBadgeDirectoryModal\)\(\{initialBadgeId:\2,targetUserId:(\i)\?\.userId)/,
+                    replace: "$&if($self.openDiscordBadgePage($3,$4?.userId,$1))return;"
                 },
                 // Path with 2026-04-badge-discovery OFF
                 {

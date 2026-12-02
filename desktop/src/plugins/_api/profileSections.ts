@@ -16,8 +16,9 @@ export default definePlugin({
         {
             find: ".SIDEBAR,disableToolbar:",
             replacement: {
-                match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id)\}\)\}\))(?=.{0,100}unownedWishlistItems:\i,wishlistId:\i)/,
-                replace: "$1,Endcord.Api.ProfileSections.renderProfileSections({userId:$2,isSideBar:true})",
+                // just before the wishlist block of the DM sidebar
+                match: /(?=\(0,\i\.jsx\)\(\i,\{profileOwner:(\i),unownedWishlistItems:)/,
+                replace: "Endcord.Api.ProfileSections.renderProfileSections({userId:$1.id,isSideBar:true}),",
             }
         },
         // user profile modal

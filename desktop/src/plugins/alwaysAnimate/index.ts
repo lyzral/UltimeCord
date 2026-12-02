@@ -56,7 +56,7 @@ export default definePlugin({
             // Gradient roles in member list
             find: "nameTextClassName:",
             replacement: {
-                match: /animateRoleGradient:\i(?=,displayInline:\i\})/,
+                match: /animateRoleGradient:\i(?=,displayInline:\i[,}])/,
                 replace: "animateRoleGradient:!0"
             }
         },
