@@ -138,7 +138,7 @@ async function run() {
     // Storages pages draw from, and whether they've loaded: a page that draws before one has loaded must wait for it
     const { settings } = require("@lib/api/settings");
     const { VdPluginManager } = require("@core/endcord/plugins");
-    const emitter = Symbol.for("endcord.storage.emitter");
+    const emitter = Symbol.for("vendetta.storage.emitter");
     // Endcord must not load plugin code it doesn't need: on a fresh install every plugin is off
     report("lazy", { pluginsLoadedAtStartup: require("@plugins").loadedPluginCount(), timings: require("@core/timings").getTimings() });
     const { themes } = require("@lib/addons/themes");

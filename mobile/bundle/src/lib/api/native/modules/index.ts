@@ -45,7 +45,8 @@ const iosLoaderCallAsync = (globalThis as any).__ENDCORD_LOADER_CALL_ASYNC__ as 
  * without the method answers with an error, which is thrown.
  */
 export function callLoaderMethod<T = unknown>(method: string, ...args: unknown[]): T {
-    const payload = { endcord: { method, args } };
+    // Key must match the loader's NATIVE_CALL_DATA_KEY ("revenge"); do not rename without changing the loader.
+    const payload = { revenge: { method, args } };
     const response = iosLoaderCall
         ? iosLoaderCall(payload)
         : getNativeModule("RNSVGRenderableManager")?.getBBox?.(0, payload);
@@ -59,7 +60,8 @@ export function callLoaderMethod<T = unknown>(method: string, ...args: unknown[]
  * it hooks
  */
 export async function callLoaderMethodAsync<T = unknown>(method: string, ...args: unknown[]): Promise<T> {
-    const payload = { endcord: { method, args } };
+    // Key must match the loader's NATIVE_CALL_DATA_KEY ("revenge"); do not rename without changing the loader.
+    const payload = { revenge: { method, args } };
     let response;
     if (iosLoaderCallAsync) {
         response = await iosLoaderCallAsync(payload);
