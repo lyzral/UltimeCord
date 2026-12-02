@@ -20,6 +20,7 @@ export interface PluginInfo {
 
 /** Every built-in plugin, without its code; their descriptions are in descriptions.json, loaded for the plugin list */
 export const manifest: PluginInfo[] = [
+    { id: "endcord.account-switcher", name: "AccountSwitcher", icon: "PersonIcon", tags: ["Utility", "Privacy"], hasSettings: true },
     { id: "endcord.advice", name: "Advice", icon: "ChatIcon", tags: ["Fun"] },
     { id: "endcord.always-animate", name: "AlwaysAnimate", icon: "GifIcon", tags: ["Appearance", "Media"] },
     { id: "endcord.always-trust", name: "AlwaysTrust", icon: "LinkIcon", tags: ["Utility"] },
@@ -327,6 +328,7 @@ export const manifest: PluginInfo[] = [
 
 /** Loads a plugin's code, by ID; esbuild only runs a module the first time it's required */
 export const loaders: Record<string, () => { default: EndcordPlugin; }> = {
+    "endcord.account-switcher": () => require("./accountSwitcher"),
     "endcord.advice": () => require("./advice"),
     "endcord.always-animate": () => require("./alwaysAnimate"),
     "endcord.always-trust": () => require("./alwaysTrust"),

@@ -1,4 +1,5 @@
 {
+    "endcord.account-switcher": "Switch between your accounts without logging out, like on Discord PC",
     "endcord.advice": "Send a random piece of advice with /advice",
     "endcord.always-animate": "Animates anything that can be animated",
     "endcord.always-trust": "Removes the annoying untrusted domain and suspicious file popup",
