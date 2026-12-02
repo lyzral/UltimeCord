@@ -80,7 +80,7 @@ export function definePlugin<S extends SettingsSchema>(def: EndcordPluginDefinit
 
 /** Calls back with the setting's key whenever one of the store's settings changes, wherever it is changed from */
 export function onSettingChange(store: object, cb: (key: string) => void) {
-    const emitter = (store as any)[Symbol.for("vendetta.storage.emitter")];
+    const emitter = (store as any)[Symbol.for("endcord.storage.emitter")];
     if (!emitter) return () => { };
     const listener = (_event: string, data: { path: string[]; }) => {
         try {

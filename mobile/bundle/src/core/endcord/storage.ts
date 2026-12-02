@@ -3,8 +3,8 @@ import { writeDocument } from "@lib/api/native/fs";
 import { NativeCacheModule, NativeFileModule } from "@lib/api/native/modules";
 import { Platform } from "react-native";
 
-const emitterSymbol = Symbol.for("vendetta.storage.emitter");
-const syncAwaitSymbol = Symbol.for("vendetta.storage.accessor");
+const emitterSymbol = Symbol.for("endcord.storage.emitter");
+const syncAwaitSymbol = Symbol.for("endcord.storage.accessor");
 
 export function createProxy(target: any = {}): { proxy: any; emitter: Emitter; } {
     const emitter = new Emitter();

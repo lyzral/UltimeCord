@@ -26,7 +26,7 @@ export interface ApplicationCommand {
 
 export interface BunnyApplicationCommand extends ApplicationCommand {
     /**
-     * Despite its name, the command is listed unless this returns false: Revenge's eval command passes "show while
+     * Despite its name, the command is listed unless this returns false: Endcord's eval command passes "show while
      * it's enabled". Leave it out for a command that's always there.
      */
     shouldHide?: () => boolean;

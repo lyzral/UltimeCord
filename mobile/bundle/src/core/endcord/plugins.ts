@@ -25,7 +25,7 @@ interface PluginManifest {
     main: string;
     hash: string;
     // Vendor-specific field, contains our own data
-    vendetta?: {
+    endcord?: {
         icon?: string;
     };
 }
@@ -125,7 +125,7 @@ export const VdPluginManager = {
      */
     async evalPlugin(plugin: VendettaPlugin) {
         const vendettaForPlugins = {
-            ...window.vendetta,
+            ...window.endcord,
             plugin: {
                 id: plugin.id,
                 manifest: plugin.manifest,
@@ -134,7 +134,7 @@ export const VdPluginManager = {
             },
             logger: new LoggerClass(`Ultime Cord » ${plugin.manifest.name}`),
         };
-        const pluginString = `vendetta=>{return ${plugin.js}}\n//# sourceURL=${plugin.id}`;
+        const pluginString = `endcord=>{return ${plugin.js}}\n//# sourceURL=${plugin.id}`;
 
         const raw = (0, eval)(pluginString)(vendettaForPlugins);
         const ret = typeof raw === "function" ? raw() : raw;

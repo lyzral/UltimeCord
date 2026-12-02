@@ -3,7 +3,7 @@
  * Copyright (c) 2026 rootpoi and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Emojis and stickers you can't use are sent as links. Ported from the fake-nitro plugin of the Revenge community
+ * Emojis and stickers you can't use are sent as links. Ported from the fake-nitro plugin of the Endcord community
  * plugins (GPL-3.0), which tracks the current Discord app.
  */
 

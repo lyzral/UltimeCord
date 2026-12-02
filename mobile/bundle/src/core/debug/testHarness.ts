@@ -138,7 +138,7 @@ async function run() {
     // Storages pages draw from, and whether they've loaded: a page that draws before one has loaded must wait for it
     const { settings } = require("@lib/api/settings");
     const { VdPluginManager } = require("@core/endcord/plugins");
-    const emitter = Symbol.for("vendetta.storage.emitter");
+    const emitter = Symbol.for("endcord.storage.emitter");
     // Endcord must not load plugin code it doesn't need: on a fresh install every plugin is off
     report("lazy", { pluginsLoadedAtStartup: require("@plugins").loadedPluginCount(), timings: require("@core/timings").getTimings() });
     const { themes } = require("@lib/addons/themes");
@@ -460,7 +460,7 @@ ${e.stack}` : String(e) });
 
     await check("text commands register", () => withPlugins(["BoldText", "ShipCalc", "Calculator", "MoreCommands"], () => {
         const { commands } = require("@metro/common");
-        // Like Revenge's own lookup: newer Discord takes a list of command types, older a single one
+        // Like Endcord's own lookup: newer Discord takes a list of command types, older a single one
         let builtIn: any[];
         try {
             builtIn = commands.getBuiltInCommands(1, true, false);

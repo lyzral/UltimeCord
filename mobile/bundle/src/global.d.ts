@@ -13,7 +13,7 @@ declare global {
 
     interface Window {
         [key: string]: any;
-        vendetta: any;
+        endcord: any;
         bunny: typeof import("@lib");
     }
 }

@@ -47,7 +47,7 @@ interface LibraryTheme {
 
 // A community-run list of mobile themes, checked by its maintainers
 const MARKETPLACE = "https://raw.githubusercontent.com/kmmiio99o/theme-marketplace/main/themes.json";
-const CATPPUCCIN = "https://raw.githubusercontent.com/catppuccin/vendetta/main/themes";
+const CATPPUCCIN = "https://raw.githubusercontent.com/catppuccin/endcord/main/themes";
 
 const catppuccin: LibraryTheme[] = [
     ["mocha", "Mocha"], ["macchiato", "Macchiato"], ["frappe", "Frappé"], ["latte", "Latte"]
@@ -56,7 +56,7 @@ const catppuccin: LibraryTheme[] = [
     description: tx("Soothing pastel theme for the high-spirited!"),
     authors: ["Catppuccin"],
     installUrl: `${CATPPUCCIN}/${id}/mauve.json`,
-    previewUrl: `https://raw.githubusercontent.com/catppuccin/vendetta/main/assets/${id}.webp`,
+    previewUrl: `https://raw.githubusercontent.com/catppuccin/endcord/main/assets/${id}.webp`,
 }));
 
 // Cards share the row out evenly, never narrower than this, so a tablet shows a few side by side

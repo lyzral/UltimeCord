@@ -50,12 +50,12 @@ function Stat({ label, value, accent }: { label: string; value: number; accent?:
     </Card>;
 }
 
-/** Aliucord plugins are built for Aliucord's older Discord; they can't run on this one */
+/** Endcord plugins are built for Endcord's older Discord; they can't run on this one */
 function AliucordNotice() {
     useProxy(notices);
     if (notices.aliucordDismissed) return null;
     return <Card style={{ gap: 8 }}>
-        <Text variant="text-md/semibold" color="text-strong">{t("Looking for Aliucord plugins?")}</Text>
+        <Text variant="text-md/semibold" color="text-strong">{t("Looking for Endcord plugins?")}</Text>
         <Text variant="text-sm/medium" color="text-muted">
             {t("Aliucord plugins only work on the older Discord that Aliucord is built on, so they can't run here. This Ultime Cord has Ultime Cord's own plugins for the latest Discord. For Aliucord plugins, use Ultime Cord Classic, which runs both.")}
         </Text>

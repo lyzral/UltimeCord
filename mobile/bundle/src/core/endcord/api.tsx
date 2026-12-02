@@ -27,7 +27,7 @@ import { VdPluginManager, VendettaPlugin } from "./plugins";
 
 export async function createVdPluginObject(plugin: VendettaPlugin) {
     return {
-        ...window.vendetta,
+        ...window.endcord,
         plugin: {
             id: plugin.id,
             manifest: plugin.manifest,
@@ -48,7 +48,7 @@ export const initVendettaObject = (): any => {
         };
     };
 
-    const api = window.vendetta = {
+    const api = window.endcord = {
         patcher: {
             before: patcher.before,
             after: patcher.after,
@@ -249,7 +249,7 @@ export const initVendettaObject = (): any => {
         },
         version: debug.versionHash,
         unload: () => {
-            delete window.vendetta;
+            delete window.endcord;
         },
     };
 

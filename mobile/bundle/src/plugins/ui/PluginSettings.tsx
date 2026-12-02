@@ -72,7 +72,7 @@ function Setting({ id, def, store }: { id: string; def: SettingDef; store: any; 
 export default function PluginSettings({ plugin }: { plugin: EndcordPlugin<any>; }) {
     const store = useProxy(plugin.store);
     // Drawn once the settings have loaded, so fields start with the saved values
-    if (!(store as any)[Symbol.for("vendetta.storage.emitter")]) return null;
+    if (!(store as any)[Symbol.for("endcord.storage.emitter")]) return null;
     const entries = Object.entries(plugin.settings ?? {}) as [string, SettingDef][];
 
     // Switches next to each other share a group, like Discord's own settings

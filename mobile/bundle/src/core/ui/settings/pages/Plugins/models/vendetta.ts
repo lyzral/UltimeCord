@@ -9,7 +9,7 @@ export default function unifyVdPlugin(vdPlugin: VendettaPlugin): UnifiedPluginMo
         name: vdPlugin.manifest.name,
         description: vdPlugin.manifest.description,
         authors: vdPlugin.manifest.authors,
-        icon: vdPlugin.manifest.vendetta?.icon,
+        icon: vdPlugin.manifest.endcord?.icon,
 
         getBadges() {
             return [];

@@ -38,7 +38,7 @@ export default function AssetDisplay({ asset }: AssetDisplayProps) {
                     />
             }
             onPress={() =>
-                openAlert("revenge-asset-display-details", <AlertModal
+                openAlert("endcord-asset-display-details", <AlertModal
                     title={asset.name}
                     content={`Index: ${asset.id}\nModule ID: ${asset.moduleId}\nType: ${asset.type}`}
                     extraContent={

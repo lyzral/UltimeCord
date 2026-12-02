@@ -20,7 +20,7 @@ function iconFor(asset?: number) {
 
 /**
  * Shows one of Discord's toasts. Since Discord 2xx toasts are opened as open(key, { text, icon }); passing a single
- * object, as older Vendetta code did, makes Discord's toast container crash the whole app.
+ * object, as older Endcord code did, makes Discord's toast container crash the whole app.
  */
 export const showToast = (content: string, asset?: number) => {
     try {

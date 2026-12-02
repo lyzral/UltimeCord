@@ -17,7 +17,7 @@ const { openAlert } = lazyDestructure(() => findByProps("openAlert", "dismissAle
 const { AlertModal, AlertActionButton } = lazyDestructure(() => findByProps("AlertModal", "AlertActions"));
 
 function promptDetachConfirmationForThen(fontName: string | undefined, cb: () => void) {
-    if (fontName && fonts[fontName].source) openAlert("revenge-fonts-detach-source-confirmation", <AlertModal
+    if (fontName && fonts[fontName].source) openAlert("endcord-fonts-detach-source-confirmation", <AlertModal
         title={t("Detach the font pack link?")}
         content={t("This font pack is linked to an address. To edit its fonts yourself, detach it from that link first.")}
         actions={

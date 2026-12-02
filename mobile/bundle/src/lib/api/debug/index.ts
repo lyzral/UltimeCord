@@ -84,7 +84,7 @@ export function getDebugInfo() {
         /**
          * @deprecated use `bunny` field
          * */
-        vendetta: {
+        endcord: {
             version: versionHash.split("-")[0],
             loader: getLoaderName(),
         },

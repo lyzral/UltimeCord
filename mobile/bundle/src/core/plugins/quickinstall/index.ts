@@ -13,7 +13,7 @@ export default defineCorePlugin({
         version: "1.0.0",
         display: {
             name: "QuickInstall",
-            description: "Quickly install Vendetta plugins and themes"
+            description: "Quickly install Endcord plugins and themes"
         }
     },
     start() {

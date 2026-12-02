@@ -86,7 +86,7 @@ export function createStorageAndCallback<T extends object = {}>(
     const callback = (data: any) => {
         const proxy = new Proxy(Observable.from(data), {
             get(target, prop, receiver) {
-                if (prop === Symbol.for("vendetta.storage.emitter")) {
+                if (prop === Symbol.for("endcord.storage.emitter")) {
                     if (emitter) return emitter;
                     emitter = new Emitter();
 

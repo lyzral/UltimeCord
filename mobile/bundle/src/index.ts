@@ -30,7 +30,7 @@ export default async () => {
         step("settings", patchSettings),
         step("commands", patchCommands),
         step("jsx", patchJsx),
-        step("vendetta", initVendettaObject),
+        step("endcord", initVendettaObject),
         step("i18n", initFetchI18nStrings),
         step("settingsPages", initSettings),
         step("fixes", initFixes),
@@ -47,10 +47,10 @@ export default async () => {
     // Start debugger
     initDebugger();
 
-    // Once done, load Vendetta plugins
+    // Once done, load Endcord plugins
     VdPluginManager.initPlugins()
         .then(u => lib.unload.push(u))
-        .catch(() => alert("Failed to initialize Vendetta plugins"));
+        .catch(() => alert("Failed to initialize Endcord plugins"));
 
     // And then, load Bunny plugins
     initPlugins();

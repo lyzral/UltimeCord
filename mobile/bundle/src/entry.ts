@@ -36,7 +36,7 @@ if (typeof window.__r === "undefined") {
     var _requireFunc: any;
 
     // Calls from the native side are deferred until the index.ts(x) is loaded
-    // Revenge delays the execution of index.ts(x) because Revenge's initialization is asynchronous
+    // Endcord delays the execution of index.ts(x) because Endcord's initialization is asynchronous
     interface DeferredQueue {
         object: any;
         method: string;
@@ -89,7 +89,7 @@ if (typeof window.__r === "undefined") {
             deferMethodExecution(
                 batchedBridge,
                 "callFunctionReturnFlushedQueue",
-                // If the call is to AppRegistry, we want to defer it because it is not yet registered (Revenge delays it)
+                // If the call is to AppRegistry, we want to defer it because it is not yet registered (Endcord delays it)
                 // Same goes to the non-callable modules, which are not registered yet, so we ensure that only registered ones can get through
                 (...args) => args[0] === "AppRegistry" || !batchedBridge.getCallableModule(args[0]),
                 ({ args }) => {
@@ -148,7 +148,7 @@ if (typeof window.__r === "undefined") {
         }
     });
 } else {
-    // It is too late to late to hook __r, so we just initialize Revenge here
-    // Likely because of using the legacy loader (from Vendetta)
+    // It is too late to late to hook __r, so we just initialize Endcord here
+    // Likely because of using the legacy loader (from Endcord)
     initializeRevenge();
 }

@@ -158,7 +158,7 @@ export default function Developer() {
                             subLabel={Strings.CLEAR_BUNDLE_DESC}
                             icon={<TableRow.Icon source={findAssetId("TrashIcon")} variant="danger" />}
                             onPress={() => {
-                                openAlert("revenge-clear-bundle-reload-confirmation", <AlertModal
+                                openAlert("endcord-clear-bundle-reload-confirmation", <AlertModal
                                     title={Strings.MODAL_RELOAD_REQUIRED}
                                     content={Strings.MODAL_RELOAD_REQUIRED_DESC}
                                     actions={

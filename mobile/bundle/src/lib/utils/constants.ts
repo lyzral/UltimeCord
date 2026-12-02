@@ -1,6 +1,6 @@
 export const DISCORD_SERVER = "https://github.com/lyzral";
 export const GITHUB = "https://github.com/lyzral/ultimecord-mobile/tree/next";
-/** Endcord Classic: Aliucord-based, on an older Discord, with Aliucord plugin support */
+/** Endcord Classic: Endcord-based, on an older Discord, with Endcord plugin support */
 export const CLASSIC_URL = "https://github.com/lyzral/ultimecord-mobile/tree/main";
 /** Where the Build workflow publishes Endcord for the current Discord app */
 export const BUILDS_URL = `https://raw.githubusercontent.com/lyzral/ultimecord-mobile/${__BUILDS_BRANCH__}`;

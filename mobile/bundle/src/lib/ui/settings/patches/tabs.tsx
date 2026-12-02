@@ -24,9 +24,9 @@ function removeOurSections(sections: any[]) {
     }
 }
 
-/** A section for Discord's list; the ones kept for plugins made for Bunny and Vendetta are titled by what is in them */
+/** A section for Discord's list; the ones kept for plugins made for Bunny and Endcord are titled by what is in them */
 function sectionOf(name: string) {
-    const title = name === "Bunny" || name === "Vendetta" ? t("Community plugins") : name;
+    const title = name === "Bunny" || name === "Endcord" ? t("Community plugins") : name;
     return { label: title, title, settings: registeredSections[name].map(row => row.key), [OURS]: true };
 }
 
