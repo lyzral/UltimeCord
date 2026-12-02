@@ -5,7 +5,7 @@
  */
 
 import { t } from "@core/i18n";
-import { useProxy } from "@core/vendetta/storage";
+import { useProxy } from "@core/endcord/storage";
 import { Stack, TableRadioGroup, TableRadioRow, TableRowGroup, TableSwitchRow, Text, TextInput } from "@metro/common/components";
 import { ErrorBoundary } from "@ui/components";
 import { useState } from "react";

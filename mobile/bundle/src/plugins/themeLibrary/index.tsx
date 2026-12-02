@@ -7,7 +7,7 @@
  */
 
 import { t, tx } from "@core/i18n";
-import { useProxy } from "@core/vendetta/storage";
+import { useProxy } from "@core/endcord/storage";
 import { downloadTheme, installTheme, selectTheme, ThemeDownloadError, themes } from "@lib/addons/themes";
 import { findAssetId } from "@lib/api/assets";
 import { BundleUpdaterManager } from "@lib/api/native/modules";

@@ -5,7 +5,7 @@
  */
 
 import { t, tx } from "@core/i18n";
-import { awaitStorage } from "@core/vendetta/storage";
+import { awaitStorage } from "@core/endcord/storage";
 import { getCurrentTheme, selectTheme, themes } from "@lib/addons/themes";
 import { findAssetId } from "@lib/api/assets";
 import { showToast } from "@lib/ui/toasts";

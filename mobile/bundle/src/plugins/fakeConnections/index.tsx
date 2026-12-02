@@ -5,7 +5,7 @@
  */
 
 import { t, tx } from "@core/i18n";
-import { awaitStorage, createMMKVBackend, createStorage, useProxy, wrapSync } from "@core/vendetta/storage";
+import { awaitStorage, createMMKVBackend, createStorage, useProxy, wrapSync } from "@core/endcord/storage";
 import { Stack } from "@metro/common/components";
 
 import { definePlugin } from "../api";

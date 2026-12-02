@@ -1,4 +1,4 @@
-import { awaitStorage } from "@core/vendetta/storage";
+import { awaitStorage } from "@core/endcord/storage";
 import { getThemeFromLoader, selectTheme, themes } from "@lib/addons/themes";
 import { getLoaderName, getLoaderVersion, isReactDevToolsPreloaded, isThemeSupported } from "@lib/api/native/loader";
 import { BundleUpdaterManager, NativeClientInfoModule, NativeDeviceModule } from "@lib/api/native/modules";

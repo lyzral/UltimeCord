@@ -5,7 +5,7 @@
  */
 
 import { t, tx } from "@core/i18n";
-import { awaitStorage, createMMKVBackend, createStorage, wrapSync } from "@core/vendetta/storage";
+import { awaitStorage, createMMKVBackend, createStorage, wrapSync } from "@core/endcord/storage";
 import { findAssetId } from "@lib/api/assets";
 import { before } from "@lib/api/patcher";
 import { showToast } from "@lib/ui/toasts";

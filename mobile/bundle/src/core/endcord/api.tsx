@@ -1,6 +1,6 @@
-import * as alerts from "@core/vendetta/alerts";
-import * as storage from "@core/vendetta/storage";
-import { createStorage } from "@core/vendetta/storage";
+import * as alerts from "@core/endcord/alerts";
+import * as storage from "@core/endcord/storage";
+import { createStorage } from "@core/endcord/storage";
 import * as themes from "@lib/addons/themes";
 import * as assets from "@lib/api/assets";
 import * as commands from "@lib/api/commands";

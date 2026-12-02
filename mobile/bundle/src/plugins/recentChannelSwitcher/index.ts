@@ -5,7 +5,7 @@
  */
 
 import { tx } from "@core/i18n";
-import { awaitStorage } from "@core/vendetta/storage";
+import { awaitStorage } from "@core/endcord/storage";
 
 import { definePlugin } from "../api";
 import { command } from "../hooks";

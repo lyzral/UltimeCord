@@ -1,7 +1,7 @@
 import { formatString, Strings, t } from "@core/i18n";
-import { showConfirmationAlert } from "@core/vendetta/alerts";
-import { VdPluginManager } from "@core/vendetta/plugins";
-import { purgeStorage } from "@core/vendetta/storage";
+import { showConfirmationAlert } from "@core/endcord/alerts";
+import { VdPluginManager } from "@core/endcord/plugins";
+import { purgeStorage } from "@core/endcord/storage";
 import { findAssetId } from "@lib/api/assets";
 import { clipboard } from "@metro/common";
 import { ActionSheet, ActionSheetRow, Button, TableRow, Text } from "@metro/common/components";

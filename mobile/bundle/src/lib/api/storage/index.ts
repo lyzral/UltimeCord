@@ -1,4 +1,4 @@
-import { Emitter } from "@core/vendetta/Emitter";
+import { Emitter } from "@core/endcord/Emitter";
 import { Observable, ObserverOptions } from "@gullerya/object-observer";
 import { fileExists, readFile, removeFile, writeFile } from "@lib/api/native/fs";
 import { debounce } from "es-toolkit";

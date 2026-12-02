@@ -1,4 +1,4 @@
-import { Emitter, EmitterEvent, EmitterListener, EmitterListenerData } from "@core/vendetta/Emitter";
+import { Emitter, EmitterEvent, EmitterListener, EmitterListenerData } from "@core/endcord/Emitter";
 import { writeDocument } from "@lib/api/native/fs";
 import { NativeCacheModule, NativeFileModule } from "@lib/api/native/modules";
 import { Platform } from "react-native";

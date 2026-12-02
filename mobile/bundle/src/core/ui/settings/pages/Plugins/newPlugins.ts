@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { awaitStorage, createMMKVBackend, createStorage, wrapSync } from "@core/vendetta/storage";
+import { awaitStorage, createMMKVBackend, createStorage, wrapSync } from "@core/endcord/storage";
 import { useEffect, useState } from "react";
 
 /** When each plugin was first seen, like Endcord PC's "existing plugins" list */

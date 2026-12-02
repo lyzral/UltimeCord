@@ -1,6 +1,6 @@
 import { formatString, Strings } from "@core/i18n";
-import { showConfirmationAlert } from "@core/vendetta/alerts";
-import { VdPluginManager } from "@core/vendetta/plugins";
+import { showConfirmationAlert } from "@core/endcord/alerts";
+import { VdPluginManager } from "@core/endcord/plugins";
 import { installTheme } from "@lib/addons/themes";
 import { findAssetId } from "@lib/api/assets";
 import { isThemeSupported } from "@lib/api/native/loader";

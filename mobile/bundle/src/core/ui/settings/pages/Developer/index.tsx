@@ -1,8 +1,8 @@
 import { Strings, t } from "@core/i18n";
 import { CheckState, useFileExists } from "@core/ui/hooks/useFS";
 import AssetBrowser from "@core/ui/settings/pages/Developer/AssetBrowser";
-import { showConfirmationAlert } from "@core/vendetta/alerts";
-import { useProxy } from "@core/vendetta/storage";
+import { showConfirmationAlert } from "@core/endcord/alerts";
+import { useProxy } from "@core/endcord/storage";
 import { findAssetId } from "@lib/api/assets";
 import { connectToDebugger, connectToReactDevTools, isOwnMachineDebugger } from "@lib/api/debug";
 import { disconnectDt, useIsDtConnected } from "@lib/api/debug/devtools";

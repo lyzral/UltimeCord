@@ -7,12 +7,15 @@
 import { t } from "@core/i18n";
 import { findAssetId } from "@lib/api/assets";
 import { Button, Stack, TableRow, TableRowGroup, Text } from "@metro/common/components";
+import { ReactNode } from "react";
 
 export interface LogEntry {
     key: string;
     label: string;
     subLabel?: string;
     icon?: string;
+    /** A ready-made icon node (e.g. an avatar image); takes precedence over `icon` */
+    iconNode?: ReactNode;
     onPress?: () => void;
 }
 
@@ -26,7 +29,7 @@ export default function LogList({ title, entries, empty, onClear }: { title: str
                     label={e.label}
                     subLabel={e.subLabel}
                     arrow={!!e.onPress}
-                    icon={e.icon ? <TableRow.Icon source={findAssetId(e.icon)!} /> : undefined}
+                    icon={e.iconNode ?? (e.icon ? <TableRow.Icon source={findAssetId(e.icon)!} /> : undefined)}
                     onPress={e.onPress}
                 />)
                 : <TableRow label={<Text variant="text-md/medium" color="text-muted">{empty}</Text>} />}

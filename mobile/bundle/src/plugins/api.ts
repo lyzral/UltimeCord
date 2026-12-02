@@ -6,7 +6,7 @@
 
 import { t, tx } from "@core/i18n";
 import { recordPluginStart } from "@core/timings";
-import { awaitStorage, createMMKVBackend, createStorage, wrapSync } from "@core/vendetta/storage";
+import { awaitStorage, createMMKVBackend, createStorage, wrapSync } from "@core/endcord/storage";
 import { findAssetId } from "@lib/api/assets";
 import { showToast } from "@lib/ui/toasts";
 import { Logger, LoggerClass } from "@lib/utils/logger";

@@ -1,5 +1,5 @@
-import { VdPluginManager, VendettaPlugin } from "@core/vendetta/plugins";
-import { useProxy } from "@core/vendetta/storage";
+import { VdPluginManager, VendettaPlugin } from "@core/endcord/plugins";
+import { useProxy } from "@core/endcord/storage";
 
 import { UnifiedPluginModel } from ".";
 

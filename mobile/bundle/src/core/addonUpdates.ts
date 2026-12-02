@@ -9,7 +9,7 @@
  */
 
 import { t } from "@core/i18n";
-import { showConfirmationAlert } from "@core/vendetta/alerts";
+import { showConfirmationAlert } from "@core/endcord/alerts";
 
 export interface PendingPluginUpdate {
     name: string;

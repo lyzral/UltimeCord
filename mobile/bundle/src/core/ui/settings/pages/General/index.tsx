@@ -4,7 +4,7 @@ import { EndcordIcon } from "@core/ui/settings";
 import About from "@core/ui/settings/pages/General/About";
 import Backup from "@core/ui/settings/pages/General/Backup";
 import Updates from "@core/ui/settings/pages/General/Updates";
-import { useProxy } from "@core/vendetta/storage";
+import { useProxy } from "@core/endcord/storage";
 import { findAssetId } from "@lib/api/assets";
 import { getDebugInfo } from "@lib/api/debug";
 import { BundleUpdaterManager } from "@lib/api/native/modules";

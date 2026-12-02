@@ -10,8 +10,8 @@
 
 import { t } from "@core/i18n";
 import { notices } from "@core/ui/settings/notices";
-import { VdPluginManager } from "@core/vendetta/plugins";
-import { useProxy } from "@core/vendetta/storage";
+import { VdPluginManager } from "@core/endcord/plugins";
+import { useProxy } from "@core/endcord/storage";
 import { enablePlugin, isPluginEnabled, pluginSettings } from "@lib/addons/plugins";
 import { findAssetId } from "@lib/api/assets";
 import { useObservable } from "@lib/api/storage";

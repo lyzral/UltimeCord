@@ -1,5 +1,5 @@
 import { formatString, Strings, t } from "@core/i18n";
-import { showConfirmationAlert } from "@core/vendetta/alerts";
+import { showConfirmationAlert } from "@core/endcord/alerts";
 import { isCorePlugin, refreshPlugin, registeredPlugins, uninstallPlugin } from "@lib/addons/plugins";
 import { findAssetId } from "@lib/api/assets";
 import { hideSheet } from "@lib/ui/sheets";

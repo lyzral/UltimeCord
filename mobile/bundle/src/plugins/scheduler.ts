@@ -7,7 +7,7 @@
  * closed runs as soon as the plugin starts again, marked as late.
  */
 
-import { awaitStorage, createMMKVBackend, createStorage, useProxy, wrapSync } from "@core/vendetta/storage";
+import { awaitStorage, createMMKVBackend, createStorage, useProxy, wrapSync } from "@core/endcord/storage";
 
 export interface ScheduledItem {
     id: string;

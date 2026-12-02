@@ -12,7 +12,7 @@
  */
 
 import { t, tx } from "@core/i18n";
-import { createMMKVBackend, createStorage, useProxy, wrapSync } from "@core/vendetta/storage";
+import { createMMKVBackend, createStorage, useProxy, wrapSync } from "@core/endcord/storage";
 import { findAssetId } from "@lib/api/assets";
 import { BundleUpdaterManager } from "@lib/api/native/modules";
 import { dismissAlert, openAlert } from "@lib/ui/alerts";
@@ -20,10 +20,12 @@ import { showToast } from "@lib/ui/toasts";
 import { findByProps } from "@metro";
 import { AlertActionButton, AlertModal, Button, Stack, TextInput } from "@metro/common/components";
 import { useState } from "react";
+import { Image } from "react-native";
 
 import { definePlugin } from "../api";
 import { getStore } from "../common";
 import { copy, describeError, toastError } from "../hooks";
+import { avatarUrl } from "../shared/lookup";
 import { choose, prompt } from "../ui/dialogs";
 import LogList from "../ui/LogList";
 
@@ -38,6 +40,10 @@ interface Account {
     label: string;
     /** The login token; the only secret kept */
     token: string;
+    /** Avatar hash, kept so the account's real profile picture can be shown */
+    avatar?: string;
+    /** Legacy discriminator, used to pick the right default avatar when there's no custom one */
+    discriminator?: string;
 }
 
 const accounts = wrapSync(createStorage<{ items: Account[]; }>(createMMKVBackend("ENDCORD_ACCOUNT_SWITCHER", { items: [] })));
@@ -79,13 +85,13 @@ function switchToToken(token: string) {
 }
 
 /** Looks the token's account up, both to show its name and to check the token works. Uses the token directly, not the current session. */
-async function fetchAccount(token: string): Promise<{ id: string; label: string; }> {
+async function fetchAccount(token: string): Promise<{ id: string; label: string; avatar?: string; discriminator?: string; }> {
     const res = await fetch(`${API}/users/@me`, { headers: { authorization: token } });
     if (res.status === 401) throw new Error(t("That token isn't valid"));
     if (!res.ok) throw new Error(t("Discord answered {status}", { status: res.status }));
     const user: any = await res.json();
     const label = user.global_name || (user.discriminator && user.discriminator !== "0" ? `${user.username}#${user.discriminator}` : user.username) || user.id;
-    return { id: user.id, label };
+    return { id: user.id, label, avatar: user.avatar ?? undefined, discriminator: user.discriminator ?? undefined };
 }
 
 function saveAccount(account: Account) {
@@ -100,8 +106,8 @@ function saveAccount(account: Account) {
 async function addByToken(token: string) {
     const trimmed = token.trim();
     if (!trimmed) throw new Error(t("Paste a token first"));
-    const { id, label } = await fetchAccount(trimmed);
-    saveAccount({ id, label, token: trimmed });
+    const { id, label, avatar, discriminator } = await fetchAccount(trimmed);
+    saveAccount({ id, label, token: trimmed, avatar, discriminator });
     showToast(t("Added {name}", { name: label }), findAssetId("CheckmarkLargeIcon"));
 }
 
@@ -258,6 +264,10 @@ function AccountSwitcherPage() {
                 key: a.id ?? String(i),
                 label: a.label,
                 subLabel: a.id === myId ? t("Current account") : a.id ? `ID ${a.id}` : undefined,
+                iconNode: <Image
+                    source={{ uri: avatarUrl({ id: a.id, avatar: a.avatar, discriminator: a.discriminator }, 64) }}
+                    style={{ width: 40, height: 40, borderRadius: 20, borderWidth: a.id === myId ? 2 : 0, borderColor: "#23a55a" }}
+                />,
                 onPress: () => choose(a.label, [
                     { label: t("Switch to this account"), value: "switch", icon: "PersonIcon" },
                     { label: t("Rename"), value: "rename", icon: "PencilIcon" },

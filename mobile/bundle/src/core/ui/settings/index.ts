@@ -1,6 +1,6 @@
 import EndcordIcon from "@assets/icons/endcord.png";
 import { Strings } from "@core/i18n";
-import { useProxy } from "@core/vendetta/storage";
+import { useProxy } from "@core/endcord/storage";
 import { findAssetId } from "@lib/api/assets";
 import { isFontSupported, isThemeSupported } from "@lib/api/native/loader";
 import { settings } from "@lib/api/settings";

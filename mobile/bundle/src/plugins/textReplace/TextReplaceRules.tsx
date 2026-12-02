@@ -5,7 +5,7 @@
  */
 
 import { t } from "@core/i18n";
-import { createMMKVBackend, createStorage, useProxy, wrapSync } from "@core/vendetta/storage";
+import { createMMKVBackend, createStorage, useProxy, wrapSync } from "@core/endcord/storage";
 import { findAssetId } from "@lib/api/assets";
 import { Button, Card, IconButton, Stack, Text, TextInput } from "@metro/common/components";
 

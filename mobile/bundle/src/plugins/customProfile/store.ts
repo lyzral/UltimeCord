@@ -7,7 +7,7 @@
  * and its badge layout.
  */
 
-import { awaitStorage, createMMKVBackend, createStorage, wrapSync } from "@core/vendetta/storage";
+import { awaitStorage, createMMKVBackend, createStorage, wrapSync } from "@core/endcord/storage";
 
 import { getStore } from "../common";
 import type { BadgeLayout } from "./badges";

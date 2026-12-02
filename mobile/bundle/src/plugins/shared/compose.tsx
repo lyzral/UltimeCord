@@ -10,7 +10,7 @@
  */
 
 import { tx } from "@core/i18n";
-import { useProxy } from "@core/vendetta/storage";
+import { useProxy } from "@core/endcord/storage";
 import { findAssetId } from "@lib/api/assets";
 import { showToast } from "@lib/ui/toasts";
 

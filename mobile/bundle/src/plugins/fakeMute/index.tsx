@@ -5,7 +5,7 @@
  */
 
 import { t, tx } from "@core/i18n";
-import { useProxy } from "@core/vendetta/storage";
+import { useProxy } from "@core/endcord/storage";
 import { findAssetId } from "@lib/api/assets";
 import { registerCommand } from "@lib/api/commands";
 import { ApplicationCommandOptionType } from "@lib/api/commands/types";

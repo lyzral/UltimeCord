@@ -10,7 +10,7 @@
  */
 
 import { t, tx } from "@core/i18n";
-import { createMMKVBackend, createStorage, useProxy, wrapSync } from "@core/vendetta/storage";
+import { createMMKVBackend, createStorage, useProxy, wrapSync } from "@core/endcord/storage";
 import { isPluginEnabled } from "@lib/addons/plugins";
 import { after } from "@lib/api/patcher";
 import { findByProps } from "@metro";

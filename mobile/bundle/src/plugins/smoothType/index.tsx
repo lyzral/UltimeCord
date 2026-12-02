@@ -5,7 +5,7 @@
  */
 
 import { t, tx } from "@core/i18n";
-import { useProxy } from "@core/vendetta/storage";
+import { useProxy } from "@core/endcord/storage";
 import { callLoaderMethod, callLoaderMethodAsync } from "@lib/api/native/modules";
 import { Stack, Text, TextInput } from "@metro/common/components";
 import { useState } from "react";
