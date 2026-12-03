@@ -57,10 +57,32 @@ export type MessageEditListener = (channelId: string, messageId: string, message
 const sendListeners = new Set<MessageSendListener>();
 const editListeners = new Set<MessageEditListener>();
 
+/**
+ * How long a single pre-send/pre-edit listener may run before it is given up on. A listener that hangs (e.g. a network
+ * request that never resolves, or a popup that is never answered) would otherwise block the message forever, leaving it
+ * stuck "sending" until the client is reloaded. When this fires, the listener is skipped and the message is sent/edited
+ * as-is; it is generous enough that normal listeners, including slow-but-working ones, finish well within it.
+ */
+const LISTENER_TIMEOUT_MS = 10_000;
+
+async function runWithTimeout<T>(run: () => Promisable<T>, onTimeout: string): Promise<T | undefined> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+        return await Promise.race([
+            Promise.resolve(run()),
+            new Promise<never>((_, reject) => {
+                timer = setTimeout(() => reject(new Error(onTimeout)), LISTENER_TIMEOUT_MS);
+            }),
+        ]);
+    } finally {
+        if (timer !== undefined) clearTimeout(timer);
+    }
+}
+
 export async function _handlePreSend(channelId: string, messageObj: MessageObject, options: SendMessageOptions, props: SendMessageProps) {
     for (const listener of sendListeners) {
         try {
-            const result = await listener(channelId, messageObj, options, props);
+            const result = await runWithTimeout(() => listener(channelId, messageObj, options, props), "pre-send listener timed out and was skipped");
             if (result?.cancel) {
                 return true;
             }
@@ -74,7 +96,7 @@ export async function _handlePreSend(channelId: string, messageObj: MessageObjec
 export async function _handlePreEdit(channelId: string, messageId: string, messageObj: MessageObject) {
     for (const listener of editListeners) {
         try {
-            const result = await listener(channelId, messageId, messageObj);
+            const result = await runWithTimeout(() => listener(channelId, messageId, messageObj), "pre-edit listener timed out and was skipped");
             if (result?.cancel) {
                 return true;
             }
