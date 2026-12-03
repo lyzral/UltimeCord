@@ -113,7 +113,6 @@
     "endcord.greet-sticker-picker": "Wave to someone in a new DM or a new member with the sticker you pick, with /greet",
     "endcord.guild-picker-dumper": "Share the links of every emoji and sticker of a server with /dumpemojis",
     "endcord.hash": "Get the SHA-256 hash of a text with /sha256",
-    "endcord.hide-endcord": "Hides Ultime Cord's entries in Discord's settings, for screenshots and screen sharing. Plugins keep working.",
     "endcord.hide-media": "Hide the attachments and embeds of a message from the message menu",
     "endcord.hide-messages": "Hide messages from the message menu until you restart Discord",
     "endcord.hide-servers": "Hide servers from your server list with /hideserver, and bring them back from the plugin's settings",

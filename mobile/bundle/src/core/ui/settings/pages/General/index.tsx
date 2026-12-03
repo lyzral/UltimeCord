@@ -1,10 +1,10 @@
 import { isSafeMode, toggleSafeMode } from "@core/debug/safeMode";
+import { useProxy } from "@core/endcord/storage";
 import { getLanguage, LANGUAGES, Strings, t } from "@core/i18n";
 import { EndcordIcon } from "@core/ui/settings";
 import About from "@core/ui/settings/pages/General/About";
 import Backup from "@core/ui/settings/pages/General/Backup";
 import Updates from "@core/ui/settings/pages/General/Updates";
-import { useProxy } from "@core/endcord/storage";
 import { findAssetId } from "@lib/api/assets";
 import { getDebugInfo } from "@lib/api/debug";
 import { BundleUpdaterManager } from "@lib/api/native/modules";
@@ -129,6 +129,15 @@ export default function General() {
                         value={settings.enableDiscordDeveloperSettings}
                         onValueChange={(v: boolean) => {
                             settings.enableDiscordDeveloperSettings = v;
+                        }}
+                    />
+                    <TableSwitchRow
+                        label={t("Hide Ultime Cord")}
+                        subLabel={t("Leaves Ultime Cord's entries out of Discord's settings, for screenshots and screen sharing. Reopen settings after switching. Plugins keep working; type /hideendcord to toggle.")}
+                        icon={<TableRow.Icon source={findAssetId("EyeSlashIcon")!} />}
+                        value={settings.hideEndcord ?? false}
+                        onValueChange={(v: boolean) => {
+                            settings.hideEndcord = v;
                         }}
                     />
                 </TableRowGroup>
