@@ -22,8 +22,7 @@ export function patchCommands() {
         require("@core/commands/eval"),
         require("@core/commands/debug"),
         require("@core/commands/plugins"),
-        require("@core/commands/reload"),
-        require("@core/commands/hideEndcord")
+        require("@core/commands/reload")
     ].forEach(r => registerCommand(r.default()));
 
     const unpatchTyped = patchTypedCommands();

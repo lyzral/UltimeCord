@@ -1,5 +1,4 @@
 // Good luck reading this!
-import { settings } from "@lib/api/settings";
 import { lazy } from "react";
 import type { ImageURISource } from "react-native";
 
@@ -21,10 +20,12 @@ export const registeredSections = {} as {
     [key: string]: RowConfig[];
 };
 
+/** Set by the HideEndcord plugin: Endcord's sections are left out of Discord's settings */
+export const sectionVisibility = { hidden: false };
+
 /** The sections to show: empty ones (kept for plugins that add rows to them) and hidden ones are left out */
 export function getVisibleSections(): string[] {
-    // The built-in "Hide Ultime Cord" toggle leaves Endcord's sections out of Discord's settings
-    if (settings.hideEndcord) return [];
+    if (sectionVisibility.hidden) return [];
     return Object.keys(registeredSections).filter(name => registeredSections[name].length > 0);
 }
 

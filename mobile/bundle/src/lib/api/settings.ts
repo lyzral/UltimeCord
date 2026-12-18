@@ -11,8 +11,6 @@ export interface Settings {
         currentThemeId?: string;
     };
     enableEvalCommand?: boolean;
-    /** Leaves Ultime Cord's entries out of Discord's settings, for screenshots and screen sharing */
-    hideEndcord?: boolean;
     /** "auto" (or unset) follows Discord's language */
     language?: "auto" | import("@core/i18n").EndcordLanguage;
 }
